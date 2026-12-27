@@ -1,0 +1,38 @@
+ADD YOUR 64 PHOTOS IN THIS FOLDER
+
+Main/hero photo:
+  acute.jpeg  -> photo ID 1
+
+Remaining photos:
+  a1.jpeg     -> photo ID 2
+  a2.jpeg     -> photo ID 3
+  ...
+  a63.jpeg    -> photo ID 64
+
+Do not rename the files unless you also update the matching `file` field in
+src/data/photos.ts.
+
+HOW TO CUSTOMISE EACH PHOTO
+Open src/data/photos.ts and edit PHOTO_DETAILS. Each entry has:
+- caption: short text shown with the photo
+- note: longer text shown in the photo lightbox
+- page: suggested chapter/category label
+- fit: 'cover' or 'contain'
+- position: 'center', 'top', '50% 30%', etc.
+
+For example, set a portrait to `position: '50% 20%'` to keep the face visible.
+Use `fit: 'contain'` if you do not want any part of a photo cropped.
+
+ADVANCED CUSTOMISATION
+At the bottom of src/data/photos.ts, use PHOTO_OVERRIDES to customise a
+specific photo by ID. Example:
+
+PHOTO_OVERRIDES = {
+  1: { caption: 'The opening portrait', position: '50% 20%' },
+  8: { caption: 'Her happiest smile', fit: 'contain' },
+}
+
+The page field is an organisational label. The existing designed chapters
+still decide which numbered photos they display; edit the photo numbers in
+the relevant page component if you want to move a photo to another chapter.
+The photo IDs remain stable: 1=acute.jpeg, 2=a1.jpeg, ... 64=a63.jpeg.
